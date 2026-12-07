@@ -1,0 +1,32 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cout << "n = ";
+    cin >> n;
+
+    const int MAXN = 100;
+    int m[MAXN][MAXN];
+
+    int c = n - 1;                       
+
+    for (int i = 0; i < n; ++i)
+        for (int j = 0; j < n; ++j) {
+            int di = 2 * i - c;  if (di < 0) di = -di;
+            int dj = 2 * j - c;  if (dj < 0) dj = -dj;
+            int s  = di + dj;
+
+            if (s <= n && s > n - 2)     
+                m[i][j] = 1;
+            else
+                m[i][j] = 0;
+        }
+
+    for (int i = 0; i < n; ++i) {
+        for (int j = 0; j < n; ++j)
+            cout << m[i][j] << ' ';
+        cout << '\n';
+    }
+    return 0;
+}
